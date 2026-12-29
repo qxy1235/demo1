@@ -1,0 +1,53 @@
+from pathlib import Path
+
+ROOT_DIR=Path(__file__).parent.parent
+
+RAW_DIR=ROOT_DIR/'data'/'raw'
+PROCESSED_DIR=ROOT_DIR/'data'/'processed'
+PRETRAINED_DIR=ROOT_DIR/'pretrained'
+MODEL_DIR=ROOT_DIR/'model'
+SEQ_LEN=64
+BATCH_SIZE=32
+EMBEDDING_DIM=128
+HIDDEN_DIM=256
+LEARNING_RATE=3e-5
+DROPOUT=0.1
+NUM_LABELS=15
+EPOCHS=5
+WEIGHT_DECAY=0.01
+LABEL2ID = {
+    100: 0,   # news_story
+    101: 1,   # news_culture
+    102: 2,   # news_entertainment
+    103: 3,   # news_sports
+    104: 4,   # news_finance
+    106: 5,   # news_house
+    107: 6,   # news_car
+    108: 7,   # news_edu
+    109: 8,   # news_tech
+    110: 9,   # news_military
+    112: 10,  # news_travel
+    113: 11,  # news_world
+    114: 12,  # stock
+    115: 13,  # news_agriculture
+    116: 14,  # news_game
+}
+CLASS_NAMES = [
+    'news_story',          # 0  100
+    'news_culture',        # 1  101
+    'news_entertainment',  # 2  102
+    'news_sports',         # 3  103
+    'news_finance',        # 4  104
+    'news_house',          # 5  106
+    'news_car',            # 6  107
+    'news_edu',            # 7  108
+    'news_tech',           # 8  109
+    'news_military',       # 9  110
+    'news_travel',         # 10 112
+    'news_world',          # 11 113
+    'stock',               # 12 114
+    'news_agriculture',    # 13 115
+    'news_game',           # 14 116
+]
+
+
