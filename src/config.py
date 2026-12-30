@@ -3,18 +3,22 @@ from pathlib import Path
 ROOT_DIR=Path(__file__).parent.parent
 
 RAW_DIR=ROOT_DIR/'data'/'raw'
+
 PROCESSED_DIR=ROOT_DIR/'data'/'processed'
 PRETRAINED_DIR=ROOT_DIR/'pretrained'
+BERT_DIR=PRETRAINED_DIR/'bert-base-chinese'
 MODEL_DIR=ROOT_DIR/'model'
+MODEL_DIR.mkdir(parents=True, exist_ok=True)
 SEQ_LEN=64
 BATCH_SIZE=32
-EMBEDDING_DIM=128
-HIDDEN_DIM=256
 LEARNING_RATE=2e-5
 DROPOUT=0.1
 NUM_LABELS=15
 EPOCHS=5
 WEIGHT_DECAY=0.01
+SEED=42
+WARMUP_RATIO=0.1
+PATIENCE=3
 LABEL2ID = {
     100: 0,   # news_story
     101: 1,   # news_culture

@@ -1,4 +1,3 @@
-import torch
 from torch import nn
 from transformers import AutoModel
 import config
@@ -6,7 +5,7 @@ import config
 class NewsClassification(nn.Module):
     def __init__(self):
         super(NewsClassification, self).__init__()
-        self.bert=AutoModel.from_pretrained(config.PRETRAINED_DIR/'bert-base-chinese')
+        self.bert=AutoModel.from_pretrained(config.BERT_DIR)
         self.linear=nn.Linear(self.bert.config.hidden_size,config.NUM_LABELS)
         self.dropout=nn.Dropout(config.DROPOUT)
     def forward(self,input_ids,attention_mask,token_type_ids):

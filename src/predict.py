@@ -1,9 +1,8 @@
 import torch
 from transformers import AutoTokenizer
-
 import config
 from model import NewsClassification
-from dataset import get_dataloader
+
 def predict(text,model,tokenizer,device):
     inputs=tokenizer(text,truncation=True,max_length=config.SEQ_LEN,return_tensors='pt')
     inputs={k:v.to(device) for k,v in inputs.items()}
@@ -19,17 +18,17 @@ def run_predict():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    tokenizer = AutoTokenizer.from_pretrained(config.PRETRAINED_DIR/'bert-base-chinese')
+    tokenizer = AutoTokenizer.from_pretrained(config.BERT_DIR)
 
     model = NewsClassification().to(device)
-    model.load_state_dict(torch.load(config.MODEL_DIR/'best.pt'))
+    model.load_state_dict(torch.load(config.MODEL_DIR/'best.pt',map_location=device))
     print("模型加载成功")
 
     print("欢迎使用新闻分类模型(按q退出)")
 
     while True:
         user_input=input()
-        if user_input=="q":
+        if user_input.strip().lower()=="q":
             print("欢迎下次再来")
             break
         if user_input.strip()=='':

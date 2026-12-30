@@ -3,7 +3,7 @@ from  torch.utils.data  import  DataLoader
 from datasets import load_from_disk
 import torch
 
-def get_dataloader(split='train',seed=42):
+def get_dataloader(split='train',seed=config.SEED):
     path=str(config.PROCESSED_DIR/split)
     dataset=load_from_disk(path)
     dataset.set_format(type='torch')

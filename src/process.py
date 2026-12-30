@@ -1,5 +1,5 @@
-from datasets import load_dataset, ClassLabel, DatasetDict, Dataset
-from transformers import AutoTokenizer,AutoModel
+from datasets import  DatasetDict, Dataset
+from transformers import AutoTokenizer
 import config
 
 SEP="_!_"
@@ -13,7 +13,7 @@ def read_file(path):
                 continue
 
             parts = line.split(SEP,4)
-            if len(line)<4:
+            if len(parts)<4:
                 continue
 
             code=parts[1].strip()
@@ -40,7 +40,7 @@ def process():
                                 })
     print(dataset_dict)
 
-    tokenizer=AutoTokenizer.from_pretrained(config.PRETRAINED_DIR/'bert-base-chinese')
+    tokenizer=AutoTokenizer.from_pretrained(config.BERT_DIR)
     def batch_encode(batch):
         inputs=tokenizer(batch['texts'],padding='max_length',truncation=True,max_length=config.SEQ_LEN)
         return inputs
