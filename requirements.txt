@@ -1,0 +1,5 @@
+torch==2.6.0
+transformers==5.20.2
+datasets==5.2.0
+swanlab==0.10.7
+numpy==2.2.6

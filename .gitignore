@@ -4,6 +4,9 @@ data/
 checkpoint/
 logs/
 output/
+model/
+swanlog/
+*.log
 
 
 .idea/

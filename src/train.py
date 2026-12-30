@@ -1,4 +1,5 @@
-import schedule
+import random
+import numpy as np
 import torch
 from torch import nn
 import swanlab
@@ -6,6 +7,20 @@ import config
 from model import NewsClassification
 from dataset import get_dataloader
 from transformers import get_linear_schedule_with_warmup
+
+
+
+def set_seed(seed=42):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    # cudnn确定性，保证GPU计算固定
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+
 
 
 def train_one_epoch(model,dataloader,loss_fn,optimizer,scheduler,device):
@@ -46,16 +61,17 @@ def evaluate(model,dataloader,loss_fn,device):
             total+=labels.size(0)
     return total_loss/total,correct/total
 def train():
+    set_seed(seed=42)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     run=swanlab.init(
         project="news_cls",
-        experiment_name="best_warmup",
+        experiment_name="final_best_lr2e-5_do0.1_bs32",
         mode="online",
         config={
             "learning_rate": config.LEARNING_RATE,
             "batch_size": config.BATCH_SIZE,
-            "epochs": config.EPOCHS,
-            "dropout": config.DROPOUT,
+            "epochs": config.EPOCHS, "dropout": config.DROPOUT,
+            "model": "bert-base-chinese", "seed": 42, "weight_decay": config.WEIGHT_DECAY, "seq_len": config.SEQ_LEN, "warmup_ratio": 0.1, "early_stop_patience": 3,
         },
     )
 
@@ -72,7 +88,8 @@ def train():
         num_training_steps=total_steps,
     )
 
-
+    counter=0
+    patience=3
 
     best_acc=0.0
     for epoch in range(1,config.EPOCHS+1,1):
@@ -93,6 +110,13 @@ def train():
             best_acc=valid_acc
             torch.save(model.state_dict(),config.MODEL_DIR/'best.pt')
             print("保存模型成功")
+        else:
+            counter+=1
+            print(f"正确率没有提升,早停计数器：{counter}/{patience}")
+            if counter>=patience:
+                print(f"达到patience,触发早停,停止训练!")
+                break
+
 
     run.finish()
 
