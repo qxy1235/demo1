@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 
 ROOT_DIR=Path(__file__).parent.parent
 
@@ -9,16 +10,23 @@ PRETRAINED_DIR=ROOT_DIR/'pretrained'
 BERT_DIR=PRETRAINED_DIR/'bert-base-chinese'
 MODEL_DIR=ROOT_DIR/'model'
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
-SEQ_LEN=64
-BATCH_SIZE=32
-LEARNING_RATE=2e-5
-DROPOUT=0.1
-NUM_LABELS=15
-EPOCHS=5
-WEIGHT_DECAY=0.01
-SEED=42
-WARMUP_RATIO=0.1
-PATIENCE=3
+
+
+PARAMS_FILE=Path(__file__).parent/'params.json'
+with open(PARAMS_FILE,'r',encoding='utf-8') as f:
+    PARAMS=json.load(f)
+
+SEQ_LEN=PARAMS['seq_len']
+BATCH_SIZE=PARAMS['batch_size']
+LEARNING_RATE=PARAMS['learning_rate']
+DROPOUT=PARAMS['dropout']
+NUM_LABELS=PARAMS['num_labels']
+EPOCHS=PARAMS['epochs']
+WEIGHT_DECAY=PARAMS['weight_decay']
+SEED=PARAMS['seed']
+WARMUP_RATIO=PARAMS['warmup_ratio']
+PATIENCE=PARAMS['patience']
+
 LABEL2ID = {
     100: 0,   # news_story
     101: 1,   # news_culture
@@ -53,5 +61,3 @@ CLASS_NAMES = [
     'news_agriculture',    # 13 115
     'news_game',           # 14 116
 ]
-
-

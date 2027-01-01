@@ -42,7 +42,7 @@ def process():
 
     tokenizer=AutoTokenizer.from_pretrained(config.BERT_DIR)
     def batch_encode(batch):
-        inputs=tokenizer(batch['texts'],padding='max_length',truncation=True,max_length=config.SEQ_LEN)
+        inputs=tokenizer(batch['texts'],truncation=True,max_length=config.SEQ_LEN)
         return inputs
 
     dataset_dict=dataset_dict.map(batch_encode, batched=True,remove_columns=['texts'])

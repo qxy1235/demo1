@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "seq_len": 64,
+  "batch_size": 16,
+  "learning_rate": 3e-5,
+  "dropout": 0.1,
+  "num_labels": 15,
+  "epochs": 5,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "patience": 3
+}
